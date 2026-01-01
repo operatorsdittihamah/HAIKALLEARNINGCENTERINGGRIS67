@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Game Bahasa Inggris Kelas 6</title>
+
+<style>
+/* ===== GLOBAL ===== */
+body{
+    font-family: Arial, sans-serif;
+    background:#0b3d2e;
+    color:white;
+    margin:0;
+    padding:30px;
+    font-size:22px;
+}
+
+h1{
+    text-align:center;
+    font-size:42px;
+    margin-bottom:25px;
+}
+
+/* ===== GAMBAR ATAS ===== */
+.top-image{
+    display:flex;
+    justify-content:center;
+    margin-bottom:25px;
+}
+.top-image img{
+    width:220px;
+    border-radius:20px;
+    box-shadow:0 0 20px #00ffcc;
+}
+
+/* ===== BOX SOAL ===== */
+.quiz-box{
+    background:#145a32;
+    padding:30px;
+    border-radius:20px;
+    margin-bottom:30px;
+}
+
+/* ===== SOAL ===== */
+.question{
+    font-size:30px;
+    line-height:1.4;
+    margin-bottom:20px;
+}
+
+/* ===== PILIHAN ===== */
+.option{
+    background:#1e8449;
+    padding:18px;
+    border-radius:12px;
+    margin:12px 0;
+    cursor:pointer;
+    font-size:26px;
+    transition:0.2s;
+}
+
+.option:hover{
+    opacity:0.9;
+    transform:scale(1.02);
+}
+
+/* ===== BENAR & SALAH ===== */
+.correct{
+    background:#2ecc71 !important;
+    font-weight:bold;
+}
+.wrong{
+    background:#e74c3c !important;
+    font-weight:bold;
+}
+
+/* ===== HASIL ===== */
+#result{
+    font-size:32px;
+    text-align:center;
+    margin-top:30px;
+}
+
+/* ===== KUNCI JAWABAN ===== */
+.answer-key{
+    background:#0e6655;
+    padding:25px;
+    border-radius:16px;
+    margin-top:30px;
+    font-size:24px;
+    line-height:1.6;
+}
+
+/* ===== MODE PROYEKTOR ===== */
+@media (min-width:1200px){
+    body{font-size:26px;}
+    h1{font-size:48px;}
+    .question{font-size:34px;}
+    .option{font-size:30px;}
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎮 HAIKAL LEARNING CENTER Bahasa Inggris Kelas 6</h1>
+
+<div class="top-image">
+<img src="https://images.unsplash.com/photo-1606326608606-aa0b62935f2b" alt="English">
+</div>
+
+<div id="quiz"></div>
+<div id="result"></div>
+
+<script>
+/* ===== DATA SOAL (40) ===== */
+const questions = [
+{q:"Rina reads a book every night. What does this sentence tell us?", a:["Habit","Future plan","Past event","Command"], c:0},
+{q:"If today is Monday, tomorrow will be …", a:["Sunday","Tuesday","Friday","Saturday"], c:1},
+{q:"The antonym of 'big' is …", a:["Large","Huge","Small","Wide"], c:2},
+{q:"Ani is taller ___ Siti.", a:["than","from","with","to"], c:0},
+{q:"Which sentence is a request?", a:["Close the door!","The door is closed.","Please open the door.","The door was open."], c:2},
+
+{q:"The cat is ___ the table.", a:["in","on","at","under"], c:1},
+{q:"I ___ my homework yesterday.", a:["do","did","done","doing"], c:1},
+{q:"Which one is a hobby?", a:["Doctor","Reading","Market","School"], c:1},
+{q:"The synonym of 'happy' is …", a:["Sad","Angry","Glad","Tired"], c:2},
+{q:"We use 'because' to show …", a:["Time","Reason","Place","Number"], c:1},
+
+{q:"Sinta will go to Bali next week. The sentence shows …", a:["Past","Habit","Future","Command"], c:2},
+{q:"Which one is an adjective?", a:["Run","Blue","Quickly","Eat"], c:1},
+{q:"My father works ___ a hospital.", a:["on","at","in","from"], c:2},
+{q:"What is the opposite of 'clean'?", a:["Dry","Wet","Dirty","Nice"], c:2},
+{q:"Choose the correct greeting.", a:["Good night (07.00 AM)","Good morning (07.00 AM)","Goodbye (meeting)","See you (first meet)"], c:1},
+
+{q:"The plural form of 'child' is …", a:["Childs","Childes","Children","Childrens"], c:2},
+{q:"Which sentence is correct?", a:["She go to school","She goes to school","She going school","She gone school"], c:1},
+{q:"We use 'don't' for …", a:["Past","Plural","Negative","Question"], c:2},
+{q:"What is the main idea of a text?", a:["Detail","Example","Important point","Ending"], c:2},
+{q:"Choose the correct spelling.", a:["Beautifull","Beutiful","Beautiful","Beautifal"], c:2},
+
+{q:"Which one is a public place?", a:["Bedroom","Bathroom","Library","Kitchen"], c:2},
+{q:"My mother ___ delicious food.", a:["cook","cooks","cooking","cooked"], c:1},
+{q:"What does 'careful' mean?", a:["Slow","Not dangerous","Full of attention","Lazy"], c:2},
+{q:"Which sentence is an instruction?", a:["I am tired","Sit down, please","I like milk","She is kind"], c:1},
+{q:"The word 'quickly' is a …", a:["Noun","Verb","Adjective","Adverb"], c:3},
+
+{q:"Choose the correct time expression.", a:["Yesterday (future)","Tomorrow (past)","Now (present)","Last week (future)"], c:2},
+{q:"Which one is countable?", a:["Water","Rice","Milk","Apple"], c:3},
+{q:"My brother is ___ than me.", a:["tall","taller","tallest","more tall"], c:1},
+{q:"Which sentence shows advice?", a:["You must go now","You should study","You went home","You are happy"], c:1},
+{q:"The opposite of 'early' is …", a:["Late","Fast","Soon","Near"], c:0},
+
+{q:"What is the function of a notice?", a:["To tell story","To warn or inform","To entertain","To question"], c:1},
+{q:"Which one is a verb?", a:["Teacher","Happy","Run","Blue"], c:2},
+{q:"I am thirsty. I need …", a:["Food","Book","Water","Bag"], c:2},
+{q:"Which sentence uses 'there is'?", a:["There are two cats","There is a cat","There were cats","There be a cat"], c:1},
+{q:"The word 'library' relates to …", a:["Sport","Reading","Cooking","Traveling"], c:1}
+];
+
+let score = 0;
+let html = "";
+
+/* ===== TAMPILKAN SOAL ===== */
+questions.forEach((q,i)=>{
+    html += `
+    <div class="quiz-box">
+        <div class="question">${i+1}. ${q.q}</div>
+        ${q.a.map((opt,j)=>`
+            <div class="option" onclick="check(this,${i},${j})">${opt}</div>
+        `).join("")}
+    </div>`;
+});
+
+document.getElementById("quiz").innerHTML = html;
+
+/* ===== CEK JAWABAN ===== */
+function check(el,qIndex,optIndex){
+    let options = el.parentNode.querySelectorAll(".option");
+    options.forEach(o => o.onclick = null);
+
+    if(optIndex === questions[qIndex].c){
+        el.classList.add("correct");
+        score++;
+    }else{
+        el.classList.add("wrong");
+        options[questions[qIndex].c].classList.add("correct");
+    }
+
+    if(qIndex === questions.length - 1){
+        showResult();
+    }
+}
+
+/* ===== HASIL & KUNCI ===== */
+function showResult(){
+    let key = "<div class='answer-key'><h3>Kunci Jawaban</h3>";
+    questions.forEach((q,i)=>{
+        key += `${i+1}. ${q.a[q.c]}<br>`;
+    });
+    key += "</div>";
+
+    document.getElementById("result").innerHTML =
+    `Skor Anda: <b>${score} / ${questions.length}</b>` + key;
+}
+
+/* ===== FULLSCREEN OTOMATIS (PROYEKTOR) ===== */
+document.addEventListener("click", ()=>{
+    if(document.documentElement.requestFullscreen){
+        document.documentElement.requestFullscreen();
+    }
+},{once:true});
+</script>
+
+</body>
+</html>
